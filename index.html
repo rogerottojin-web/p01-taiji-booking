@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鄭老師｜太極筋膜調理 — 專屬預約系統</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root {
+      --bg-ink: #0B0C10;
+      --bg-card: #14161F;
+      --bg-card-hover: #1C1F2B;
+      --bg-elevated: #1E212D;
+      --gold: #D4AF37;
+      --gold-light: #F3D97D;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --border-subtle: rgba(212, 175, 55, 0.28);
+      --text-main: #F7F4EB;
+      --text-sub: #C4C7D4;
+      --text-muted: #8E94A5;
+      --danger: #FF5C5C;
+      --danger-bg: rgba(255, 92, 92, 0.14);
+      --success: #3DD68C;
+      --success-bg: rgba(61, 214, 140, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 110px 0;
+      background-color: var(--bg-ink);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 頂部品牌招牌 */
+    .brand-header {
+      background: linear-gradient(145deg, #171923 0%, #0E1016 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-eyebrow {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 0 0;
+      font-size: 17px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .btn-ghost-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      min-height: 46px;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .endorsement-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      background: #0F1118;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 16px;
+      color: var(--text-sub);
+    }
+    .endorsement-box.open { display: block; }
+    .endorsement-box ul { margin: 8px 0 12px 0; padding-left: 20px; }
+    .endorsement-box li { margin-bottom: 6px; }
+
+    .legal-firewall {
+      padding: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 15px;
+      color: #EAE4D3;
+    }
+
+    /* 老闆後台切換鈕 */
+    .admin-switch-btn {
+      display: none;
+      width: 100%;
+      min-height: 56px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, #D4AF37, #F0D57A);
+      color: #0B0C10;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    /* 老客歡迎橫幅 & 活動卡 */
+    .welcome-banner {
+      background: linear-gradient(135deg, #1E241E 0%, #141816 100%);
+      border: 1px solid rgba(61, 214, 140, 0.4);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .welcome-title { font-size: 20px; font-weight: 800; color: var(--success); margin: 0 0 4px 0; }
+    .welcome-meta { font-size: 16px; color: var(--text-main); margin: 0; }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #272012 0%, #161410 100%);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .promo-banner h4 { margin: 0 0 6px 0; color: var(--gold-light); font-size: 18px; }
+    .promo-banner p { margin: 0; font-size: 16px; color: var(--text-sub); }
+    .promo-link { display: inline-block; margin-top: 8px; color: var(--gold-light); font-weight: 700; text-decoration: underline; }
+
+    /* 區段卡片 */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      background: var(--gold);
+      color: #0B0C10;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* 選項大按鈕卡片 */
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-card:last-child { margin-bottom: 0; }
+    .option-card.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .option-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .price-box { text-align: right; flex-shrink: 0; }
+    .price-original {
+      display: block;
+      font-size: 15px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .price-current {
+      display: block;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .option-desc {
+      margin: 8px 0 0 0;
+      font-size: 16px;
+      color: var(--text-sub);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+    }
+
+    /* 日期橫向滾動條 */
+    .date-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .date-chip {
+      min-width: 86px;
+      min-height: 82px;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .date-chip.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.18);
+    }
+    .date-chip.empty { opacity: 0.45; }
+    .date-wd { font-size: 14px; color: var(--text-sub); }
+    .date-md { font-size: 19px; font-weight: 800; margin: 2px 0; }
+    .date-count { font-size: 13px; color: var(--gold-light); font-weight: 700; }
+
+    /* 時段網格 */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 380px) {
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .slot-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .slot-btn.selected {
+      background: var(--gold);
+      border-color: var(--gold-light);
+      color: #0B0C10;
+    }
+
+    /* 表單輸入 */
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .required-star { color: var(--danger); margin-left: 4px; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      font-size: 18px;
+      color: var(--text-main);
+      background: #0E1016;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      font-family: inherit;
+    }
+    .form-textarea { min-height: 92px; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* 多選晶片 */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .check-chip {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+    .check-chip.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    /* 同意勾選大框 */
+    .agree-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: #0E1016;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .agree-box input[type="checkbox"] {
+      width: 26px;
+      height: 26px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .agree-text { font-size: 16px; color: var(--text-main); }
+
+    /* 吸底結帳送出列 */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(14, 16, 22, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      z-index: 50;
+    }
+    .sticky-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .sticky-total-label { font-size: 14px; color: var(--text-sub); }
+    .sticky-total-val { font-size: 23px; font-weight: 900; color: var(--gold-light); }
+
+    .btn-primary-gold {
+      flex: 1;
+      min-height: 56px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #D4AF37, #F0D57A);
+      color: #0B0C10;
+      border: none;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-primary-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 老闆手機管理後台 */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 900; color: var(--gold-light); }
+    .stat-lbl { font-size: 13px; color: var(--text-sub); }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .admin-tab-btn {
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--gold);
+      color: #0B0C10;
+      border-color: var(--gold-light);
+    }
+
+    .admin-item-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .admin-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .admin-item-name { font-size: 20px; font-weight: 900; color: var(--gold-light); }
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+    }
+    .safety-alert {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      color: #FFD2D2;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .admin-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-approve {
+      min-height: 54px;
+      border-radius: 12px;
+      border: none;
+      background: var(--success);
+      color: #071A11;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-reject {
+      min-height: 54px;
+      border-radius: 12px;
+      border: 1.5px solid var(--danger);
+      background: var(--danger-bg);
+      color: #FFB5B5;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-full-gold {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #D4AF37, #F0D57A);
+      color: #0B0C10;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* 載入遮罩與 Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 13, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #171A24;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .modal-box h3 { margin: 0 0 12px 0; color: var(--gold-light); font-size: 22px; }
+    .modal-box p { font-size: 18px; color: var(--text-main); margin: 0 0 18px 0; }
+
+    .hidden { display: none !important; }
+    .hint-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-light);
+      font-size: 16px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全頁載入提示 -->
+  <div id="loadingOverlay" class="overlay">
+    <div class="modal-box">
+      <h3>正在同步最新預約檔期</h3>
+      <p id="loadingText">正在連線雲端系統並讀取多日曆即時空檔，請稍候...</p>
+    </div>
+  </div>
+
+  <!-- 彈窗 Modal（核銷專戶薪資提示 / 訊息提示） -->
+  <div id="infoModal" class="overlay hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">系統通知</h3>
+      <p id="modalBody"></p>
+      <button class="btn-full-gold" onclick="closeModal()">我知道了</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 品牌招牌區 -->
+    <header class="brand-header">
+      <div class="brand-eyebrow">MASTER CHENG｜TAIJI FASCIA</div>
+      <h1 class="brand-title" id="brandTitle">鄭老師｜太極筋膜調理</h1>
+      <p class="brand-subtitle" id="brandSubtitle">近萬小時實戰｜聲音越小越安全</p>
+
+      <button type="button" class="btn-ghost-gold" onclick="toggleEndorsement()">
+        🏅 認識鄭老師｜專業底蘊與安心承諾（點擊展開）
+      </button>
+
+      <div id="endorsementBox" class="endorsement-box">
+        <ul>
+          <li><strong>實戰資歷：</strong>近萬小時（9,600+ 小時）一對一徒手筋膜調理實戰累積。</li>
+          <li><strong>學經歷底蘊：</strong>福建中醫藥大學中醫學系畢業，具備完整經絡與解剖結構底子；道家養生啟蒙於國際名師 Master Tu（塗金盛老師），並持有國家民俗調理業傳統整復推拿技術士證照。</li>
+          <li><strong>核心理念：</strong>不靠蠻力追求大聲響，以「聲音越小越安全」與呼吸筋膜引導，溫和鬆開深層緊繃。</li>
+        </ul>
+        <div class="legal-firewall">
+          ⚠️ 本工作室依法提供傳統民俗調理與身體放鬆保養服務，非醫療機構，亦不具台灣中醫師資格，不提供任何醫療診斷與治療行為。
+        </div>
+      </div>
+    </header>
+
+    <!-- 老闆專屬手機後台切換按鈕（僅 ADMIN_USER_ID 顯示） -->
+    <button type="button" id="adminToggleBtn" class="admin-switch-btn" onclick="toggleAdminMode()">
+      🔧 切換鄭老師管理後台
+    </button>
+
+    <!-- ================= 客人預約主畫面 ================= -->
+    <main id="guestView">
+      <!-- 預覽環境警告（非 LINE 開啟且無測試 uid 時顯示） -->
+      <div id="previewAlert" class="hint-box hidden" style="margin-bottom:16px;">
+        💡 目前為瀏覽器預覽模式，若要完成真實預約並接收 LINE 確認卡，請由「鄭老師官方 LINE」選單開啟本頁面。
+      </div>
+
+      <!-- 老客歡迎橫幅 -->
+      <div id="returningBanner" class="welcome-banner hidden">
+        <p class="welcome-title" id="welcomeText">歡迎回來！</p>
+        <p class="welcome-meta" id="welcomeSessionText"></p>
+      </div>
+
+      <!-- 活動宣傳卡（控制台 ON 時顯示） -->
+      <div id="promoBanner" class="promo-banner hidden">
+        <h4 id="promoTitle"></h4>
+        <p id="promoBody"></p>
+        <a id="promoLink" class="promo-link hidden" target="_blank" rel="noopener">查看活動詳情 →</a>
+      </div>
+
+      <!-- 步驟 1：選擇方案 -->
+      <section class="section-card">
+        <div class="step-header">
+          <span class="step-badge">步驟 1</span>
+          <h2 class="step-title">選擇調理方案</h2>
+        </div>
+        <div id="plansContainer"></div>
+      </section>
+
+      <!-- 步驟 2：選擇據點 -->
+      <section class="section-card">
+        <div class="step-header">
+          <span class="step-badge">步驟 2</span>
+          <h2 class="step-title">選擇預約據點</h2>
+        </div>
+        <div id="locationsContainer"></div>
+
+        <div id="homeAddressBox" class="hidden" style="margin-top:14px;">
+          <div class="form-group">
+            <label class="form-label" for="homeAddressInput">到府詳細地址<span class="required-star">*</span></label>
+            <input id="homeAddressInput" type="text" class="form-input" placeholder="請輸入完整門牌地址與樓層（例：台南市永康區中華路XX號5樓）" />
+          </div>
+          <div id="homeVisitNote" class="hint-box"></div>
+        </div>
+      </section>
+
+      <!-- 步驟 3：選擇日期與時段（0秒瞬算） -->
+      <section class="section-card">
+        <div class="step-header">
+          <span class="step-badge">步驟 3</span>
+          <h2 class="step-title">選擇日期與時段</h2>
+        </div>
+        <div id="dateStrip" class="date-strip"></div>
+        <div id="slotGrid" class="slot-grid"></div>
+        <p id="noSlotMsg" class="hint-box hidden">當日已無符合跨據點緩衝與提前預約規範的空檔，請切換其他日期。</p>
+      </section>
+
+      <!-- 步驟 4：雙軌問卷 -->
+      <section class="section-card">
+        <div class="step-header">
+          <span class="step-badge">步驟 4</span>
+          <h2 class="step-title" id="questionnaireTitle">基本資料與初訪體感問卷</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestName">真實姓名<span class="required-star">*</span></label>
+          <input id="guestName" type="text" class="form-input" placeholder="請輸入您的中文全名" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestPhone">聯絡手機<span class="required-star">*</span></label>
+          <input id="guestPhone" type="tel" class="form-input" placeholder="例：0912345678" />
+        </div>
+
+        <!-- 初訪新客專屬欄位 -->
+        <div id="newGuestFields">
+          <div class="form-group">
+            <label class="form-label" for="guestBirthday">出生年月日（提供生日當月專屬禮遇）<span class="required-star">*</span></label>
+            <input id="guestBirthday" type="date" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="guestSource">如何認識鄭老師<span class="required-star">*</span></label>
+            <select id="guestSource" class="form-select">
+              <option value="">請選擇認識來源</option>
+              <option value="TikTok短影音">TikTok 短影音</option>
+              <option value="Instagram Reels">Instagram</option>
+              <option value="YouTube Shorts/長片">YouTube</option>
+              <option value="Facebook">Facebook</option>
+              <option value="親友推薦介紹">親友推薦介紹</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">日常姿勢與習慣（可複選）</label>
+            <div id="postureChips" class="chip-group"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">本次最想放鬆的緊繃部位（可複選）</label>
+            <div id="focusChipsNew" class="chip-group"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="stiffnessNote">日常動作卡頓點或補充說明（選填）</label>
+            <textarea id="stiffnessNote" class="form-textarea" placeholder="例：右手上舉到耳朵旁覺得緊繃、久坐起身腰背緊緊的..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">體況安全確認（請逐項確認）</label>
+            <label class="agree-box">
+              <input type="checkbox" id="safetyCheckNew1" />
+              <span class="agree-text">確認目前身體無急性發炎紅腫發熱、開放性傷口，或近三個月內未癒合之骨折與手術狀況。</span>
+            </label>
+            <label class="agree-box">
+              <input type="checkbox" id="safetyCheckNew2" />
+              <span class="agree-text">確認無嚴重骨質疏鬆或特殊身體限制（若有懷孕或需特別留意之體況，請於下方欄位備註）。</span>
+            </label>
+            <input id="specialSafetyNote" type="text" class="form-input" placeholder="若有懷孕或特殊需留意之體況請填寫（無則免填）" />
+          </div>
+        </div>
+
+        <!-- 回訪老客極簡欄位 -->
+        <div id="returningGuestFields" class="hidden">
+          <div class="form-group">
+            <label class="form-label">本次想重點放鬆部位（一鍵快選）</label>
+            <div id="focusChipsOld" class="chip-group"></div>
+          </div>
+          <label class="agree-box">
+            <input type="checkbox" id="safetyCheckOld" checked />
+            <span class="agree-text">確認今日身體無急性紅腫不適或突發外傷，適合進行深層筋膜放鬆保養。</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 步驟 5：合規與異動規範勾選 -->
+      <section class="section-card">
+        <div class="step-header">
+          <span class="step-badge">步驟 5</span>
+          <h2 class="step-title">安心承諾與預約規範</h2>
+        </div>
+
+        <label class="agree-box">
+          <input type="checkbox" id="agreeCompliance" />
+          <span class="agree-text">我已瞭解本工作室提供傳統民俗調理與深層筋膜放鬆保養，非醫療機構，亦不進行任何醫療診斷或治療行為。</span>
+        </label>
+
+        <label class="agree-box">
+          <input type="checkbox" id="agreeCancelRule" />
+          <span class="agree-text" id="cancelRuleText">我同意預約異動規範：如需改期或取消，請務必於預約開始前 6 小時透過官方 LINE 通知。</span>
+        </label>
+      </section>
+    </main>
+
+    <!-- ================= 預約成功結果頁 ================= -->
+    <section id="resultView" class="section-card hidden">
+      <div class="step-header">
+        <span class="step-badge">完成</span>
+        <h2 class="step-title" id="resultTitle">預約申請已送出</h2>
+      </div>
+      <p id="resultMessage" style="font-size:18px; color:var(--text-main);"></p>
+      <div id="resultAddressBox" class="hint-box hidden"></div>
+      <button type="button" class="btn-full-gold" style="margin-top:20px;" onclick="closeLiffWindow()">返回官方 LINE 對話</button>
+    </section>
+
+    <!-- ================= 鄭老師手機隱藏管理後台 ================= -->
+    <section id="adminView" class="hidden">
+      <div class="admin-stats">
+        <div class="stat-tile">
+          <div class="stat-num" id="statPending">0</div>
+          <div class="stat-lbl">待審核/對帳</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="statUpcoming">0</div>
+          <div class="stat-lbl">近期已確認</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="statPush">0/200</div>
+          <div class="stat-lbl">本月Push額度</div>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('pending', this)">待審核</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('upcoming', this)">核銷完成</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('cards', this)">開通保養卡</button>
+      </div>
+
+      <div id="adminTabPending"></div>
+      <div id="adminTabUpcoming" class="hidden"></div>
+      <div id="adminTabCards" class="hidden">
+        <div class="section-card">
+          <div class="form-group">
+            <label class="form-label" for="cardCustomerSearch">搜尋客戶（姓名或手機）</label>
+            <input id="cardCustomerSearch" type="text" class="form-input" placeholder="輸入關鍵字篩選..." oninput="renderCustomerSelect()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cardCustomerSelect">選擇要開卡的客戶</label>
+            <select id="cardCustomerSelect" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">選擇保養計畫方案（自動存入 100% 專戶帳本）</label>
+            <div id="cardPackagesContainer"></div>
+          </div>
+          <button type="button" class="btn-full-gold" onclick="submitIssueCard()">💳 確認開通並推播數位保養卡</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部吸底送出列 -->
+  <div id="stickyFooter" class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-total-label">預約合計費用</div>
+        <div class="sticky-total-val" id="totalAmountDisplay">TWD 1,500</div>
+      </div>
+      <button type="button" id="submitBookingBtn" class="btn-primary-gold" onclick="submitBooking()">確認送出預約</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     * 【唯一需手動填入的 2 行部署參數】
+     * 1. LIFF_ID     : LINE Developers 建立的 LIFF ID（例：200xxxxxxx-xxxxxxxx）
+     * 2. GAS_API_URL : Google Apps Script 部署為「網頁應用程式」後取得的 /exec 網址
+     * ========================================================================
+     */
+    var LIFF_ID = '2013078405-wMN322OA';
+    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzVj1kuCPw17iCUvVGrsT3P10FoTYuN_zi26tsvwIc07dMKyPqlPcRvtQIK_9nygqS4/exec';
+
+    // 全域狀態
+    var state = {
+      userId: '',
+      displayName: '',
+      initData: null,
+      selectedPlanId: '',
+      selectedLocId: '',
+      selectedDate: '',
+      selectedTime: '',
+      postureTags: [],
+      focusTagsNew: [],
+      focusTagsOld: ['同上次／日常保養'],
+      isAdminView: false,
+      adminData: null,
+      selectedCardPkgId: 'PKG_3'
+    };
+
+    var POSTURE_OPTIONS = ['久坐辦公', '低頭滑手機', '長期搬重物/站立', '運動健身訓練', '睡眠翻身卡卡'];
+    var FOCUS_OPTIONS_NEW = ['肩頸僵硬', '上背膏肓緊繃', '腰臀緊繃', '手部抬舉卡頓', '大腿/小腿緊繃', '全身結構平衡'];
+    var FOCUS_OPTIONS_OLD = ['同上次／日常保養', '肩頸加強', '腰臀加強', '上背與胸肩', '下肢放鬆', '全身平衡'];
+
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
+
+    async function bootstrapApp() {
+      try {
+        renderChipGroup('postureChips', POSTURE_OPTIONS, state.postureTags);
+        renderChipGroup('focusChipsNew', FOCUS_OPTIONS_NEW, state.focusTagsNew);
+        renderChipGroup('focusChipsOld', FOCUS_OPTIONS_OLD, state.focusTagsOld);
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var debugUid = urlParams.get('uid') || '';
+
+        if (LIFF_ID && LIFF_ID !== 'YOUR_LIFF_ID_HERE' && typeof liff !== 'undefined') {
+          await liff.init({ liffId: LIFF_ID });
+          if (liff.isLoggedIn()) {
+            var profile = await liff.getProfile();
+            state.userId = profile.userId;
+            state.displayName = profile.displayName || '';
+          } else if (liff.isInClient()) {
+            liff.login();
+            return;
+          }
+        }
+
+        if (!state.userId && debugUid) {
+          state.userId = debugUid;
+          state.displayName = '測試貴賓';
+        }
+        if (!state.userId) {
+          document.getElementById('previewAlert').classList.remove('hidden');
+        }
+
+        if (!GAS_API_URL || GAS_API_URL === 'YOUR_GAS_WEB_APP_EXEC_URL_HERE') {
+          throw new Error('尚未於 index.html 填入 GAS_API_URL，請依部署手冊完成設定。');
+        }
+
+        var initUrl = GAS_API_URL + '?action=init&userId=' + encodeURIComponent(state.userId);
+        var resp = await fetch(initUrl);
+        var data = await resp.json();
+        if (!data.ok) {
+          throw new Error(data.error || '讀取系統設定失敗');
+        }
+
+        state.initData = data;
+        applyInitData(data);
+        hideLoading();
+      } catch (err) {
+        document.getElementById('loadingText').textContent = '載入異常：' + (err.message || err);
+      }
+    }
+
+    function applyInitData(data) {
+      document.getElementById('brandTitle').textContent = data.brand.title;
+      document.getElementById('brandSubtitle').textContent = data.brand.subtitle;
+
+      // 活動宣傳卡
+      if (data.commercial && data.commercial.promoCardEnabled) {
+        var pb = document.getElementById('promoBanner');
+        document.getElementById('promoTitle').textContent = data.commercial.promoTitle || '最新活動';
+        document.getElementById('promoBody').textContent = data.commercial.promoBody || '';
+        var pl = document.getElementById('promoLink');
+        if (data.commercial.promoUrl) {
+          pl.href = data.commercial.promoUrl;
+          pl.classList.remove('hidden');
+        }
+        pb.classList.remove('hidden');
+      }
+
+      // 取消規範與押金提示
+      var cancelTxt = '我同意預約異動規範：如需改期或取消，請務必於預約開始前 ' + data.rules.cancelAdvanceHours + ' 小時透過官方 LINE 通知。';
+      if (data.commercial && data.commercial.depositMode) {
+        cancelTxt += '（目前為押金預約制，送出後需於 ' + data.commercial.depositTimeoutMins + ' 分鐘內匯款並回覆後五碼；遲到逾 ' + data.commercial.lateDeductMins + ' 分鐘將由當次服務時間內扣除）';
+      }
+      document.getElementById('cancelRuleText').textContent = cancelTxt;
+
+      // 老闆權限按鈕
+      if (data.isAdmin) {
+        document.getElementById('adminToggleBtn').style.display = 'block';
+      }
+
+      // 新舊客雙軌切換
+      var prof = data.userProfile || {};
+      if (prof.name) document.getElementById('guestName').value = prof.name;
+      if (prof.phone) document.getElementById('guestPhone').value = prof.phone;
+
+      if (prof.isReturning && !prof.needManualReview) {
+        document.getElementById('returningBanner').classList.remove('hidden');
+        document.getElementById('welcomeText').textContent = '歡迎回來，' + (prof.name || '貴賓') + '！';
+        document.getElementById('welcomeSessionText').textContent =
+          prof.remainingSessions > 0
+            ? ('您目前數位保養卡尚餘 ' + prof.remainingSessions + ' 堂｜基本資料已自動帶入，可快速完成預約')
+            : '基本資料已自動帶入，送出預約後將立即為您鎖定時段並發送詳細地點指引';
+
+        document.getElementById('questionnaireTitle').textContent = '快速確認資料與本次重點部位';
+        document.getElementById('newGuestFields').classList.add('hidden');
+        document.getElementById('returningGuestFields').classList.remove('hidden');
+      }
+
+      // 渲染方案與據點
+      if (data.plans && data.plans.length > 0) {
+        state.selectedPlanId = data.plans[0].id;
+      }
+      if (data.locations && data.locations.length > 0) {
+        state.selectedLocId = data.locations[0].id;
+      }
+      renderPlans();
+      renderLocations();
+      recalcSchedule();
+      updateTotalPrice();
+    }
+
+    /* ---------------- 渲染方案與據點 ---------------- */
+
+    function renderPlans() {
+      var box = document.getElementById('plansContainer');
+      box.innerHTML = '';
+      (state.initData.plans || []).forEach(function(plan) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card' + (state.selectedPlanId === plan.id ? ' selected' : '');
+        btn.innerHTML =
+          '<div class="option-top">' +
+            '<div>' +
+              '<div class="option-name">' + escapeHtml(plan.name) + '</div>' +
+              '<span class="tag-pill">⏱️ ' + plan.minutes + ' 分鐘</span>' +
+            '</div>' +
+            '<div class="price-box">' +
+              (plan.originalPrice > plan.price ? '<span class="price-original">原價 TWD ' + Number(plan.originalPrice).toLocaleString() + '</span>' : '') +
+              '<span class="price-current">TWD ' + Number(plan.price).toLocaleString() + '</span>' +
+            '</div>' +
+          '</div>' +
+          (plan.description ? '<p class="option-desc">' + escapeHtml(plan.description) + '</p>' : '');
+        btn.onclick = function() {
+          state.selectedPlanId = plan.id;
+          state.selectedTime = '';
+          renderPlans();
+          recalcSchedule();
+          updateTotalPrice();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderLocations() {
+      var box = document.getElementById('locationsContainer');
+      box.innerHTML = '';
+      var selectedLoc = null;
+      (state.initData.locations || []).forEach(function(loc) {
+        if (loc.id === state.selectedLocId) selectedLoc = loc;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card' + (state.selectedLocId === loc.id ? ' selected' : '');
+        btn.innerHTML =
+          '<div class="option-top">' +
+            '<div class="option-name">' + escapeHtml(loc.name) + '</div>' +
+            '<div class="price-box">' +
+              '<span class="price-current">' + (loc.fee > 0 ? ('+TWD ' + loc.fee) : '免車馬費') + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<span class="tag-pill">🛡️ 前後交通／整理緩衝 ' + loc.bufferMinutes + ' 分鐘</span>' +
+          (loc.isHomeVisit ? '<p class="option-desc">預約成功後由鄭老師依約定地址前往</p>' : '<p class="option-desc">詳細門牌與停車指引將於預約確認後透過官方 LINE 發送</p>');
+        btn.onclick = function() {
+          state.selectedLocId = loc.id;
+          state.selectedTime = '';
+          renderLocations();
+          recalcSchedule();
+          updateTotalPrice();
+        };
+        box.appendChild(btn);
+      });
+
+      var homeBox = document.getElementById('homeAddressBox');
+      if (selectedLoc && selectedLoc.isHomeVisit) {
+        homeBox.classList.remove('hidden');
+        document.getElementById('homeVisitNote').textContent = '📌 到府須知：' + (selectedLoc.note || '請備妥硬床墊或瑜珈墊');
+      } else {
+        homeBox.classList.add('hidden');
+      }
+    }
+
+    /* ---------------- 0秒前端多日曆＋緩衝動態空檔計算 ---------------- */
+
+    function getSelectedPlan() {
+      return (state.initData.plans || []).find(function(p) { return p.id === state.selectedPlanId; });
+    }
+    function getSelectedLocation() {
+      return (state.initData.locations || []).find(function(l) { return l.id === state.selectedLocId; });
+    }
+
+    function hmToMinutes(hm) {
+      var parts = String(hm || '08:00').split(':');
+      return Number(parts[0]) * 60 + Number(parts[1]);
+    }
+
+    function minutesToHm(mins) {
+      var h = Math.floor(mins / 60);
+      var m = mins % 60;
+      return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
+    }
+
+    function getTaipeiTodayDateStr() {
+      var fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      return fmt.format(new Date());
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      var base = new Date(dateStr + 'T12:00:00+08:00');
+      var target = new Date(base.getTime() + days * 86400000);
+      var fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      return fmt.format(target);
+    }
+
+    function computeSlotsForDate(dateStr, plan, loc) {
+      var rules = state.initData.rules;
+      var busySlots = state.initData.busySlots || [];
+      var openMin = hmToMinutes(rules.openTime);
+      var lastStartMin = hmToMinutes(rules.lastStartTime);
+      var minAllowedStartMs = Date.now() + rules.minAdvanceHours * 3600000;
+      var results = [];
+
+      for (var m = openMin; m <= lastStartMin; m += 30) {
+        if (m + plan.minutes > 24 * 60) continue; // 不跨日過 00:00
+        var hm = minutesToHm(m);
+        var slotStartMs = new Date(dateStr + 'T' + hm + ':00+08:00').getTime();
+        var slotEndMs = slotStartMs + plan.minutes * 60000;
+
+        if (slotStartMs < minAllowedStartMs) continue;
+
+        var conflict = false;
+        for (var i = 0; i < busySlots.length; i++) {
+          var ev = busySlots[i];
+          var gapMs = Math.max(loc.bufferMinutes || 0, ev.buffer || 0) * 60000;
+          if ((slotStartMs - gapMs) < ev.end && (slotEndMs + gapMs) > ev.start) {
+            conflict = true;
+            break;
+          }
+        }
+        if (!conflict) {
+          results.push(hm);
+        }
+      }
+      return results;
+    }
+
+    function recalcSchedule() {
+      var plan = getSelectedPlan();
+      var loc = getSelectedLocation();
+      if (!plan || !loc) return;
+
+      var todayStr = getTaipeiTodayDateStr();
+      var maxDays = state.initData.rules.maxBookingDays || 14;
+      var weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      var dayList = [];
+
+      for (var d = 0; d < maxDays; d++) {
+        var dateStr = addDaysToDateStr(todayStr, d);
+        var dt = new Date(dateStr + 'T12:00:00+08:00');
+        var slots = computeSlotsForDate(dateStr, plan, loc);
+        dayList.push({
+          dateStr: dateStr,
+          labelMd: dateStr.slice(5).replace('-', '/'),
+          weekday: d === 0 ? '今天' : (d === 1 ? '明天' : weekdays[dt.getDay()]),
+          slots: slots
+        });
+      }
+
+      if (!state.selectedDate || !dayList.some(function(x) { return x.dateStr === state.selectedDate; })) {
+        var firstAvailable = dayList.find(function(x) { return x.slots.length > 0; });
+        state.selectedDate = firstAvailable ? firstAvailable.dateStr : dayList[0].dateStr;
+      }
+
+      var strip = document.getElementById('dateStrip');
+      strip.innerHTML = '';
+      dayList.forEach(function(day) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'date-chip' + (day.dateStr === state.selectedDate ? ' selected' : '') + (day.slots.length === 0 ? ' empty' : '');
+        chip.innerHTML =
+          '<div class="date-wd">' + day.weekday + '</div>' +
+          '<div class="date-md">' + day.labelMd + '</div>' +
+          '<div class="date-count">' + (day.slots.length > 0 ? ('剩 ' + day.slots.length + ' 格') : '已滿') + '</div>';
+        chip.onclick = function() {
+          state.selectedDate = day.dateStr;
+          state.selectedTime = '';
+          recalcSchedule();
+        };
+        strip.appendChild(chip);
+      });
+
+      var activeDay = dayList.find(function(x) { return x.dateStr === state.selectedDate; });
+      var slotGrid = document.getElementById('slotGrid');
+      var noSlotMsg = document.getElementById('noSlotMsg');
+      slotGrid.innerHTML = '';
+
+      if (!activeDay || activeDay.slots.length === 0) {
+        noSlotMsg.classList.remove('hidden');
+      } else {
+        noSlotMsg.classList.add('hidden');
+        activeDay.slots.forEach(function(hm) {
+          var sbtn = document.createElement('button');
+          sbtn.type = 'button';
+          sbtn.className = 'slot-btn' + (state.selectedTime === hm ? ' selected' : '');
+          sbtn.textContent = hm;
+          sbtn.onclick = function() {
+            state.selectedTime = hm;
+            recalcSchedule();
+          };
+          slotGrid.appendChild(sbtn);
+        });
+      }
+    }
+
+    function updateTotalPrice() {
+      var plan = getSelectedPlan();
+      var loc = getSelectedLocation();
+      var total = (plan ? plan.price : 0) + (loc ? loc.fee : 0);
+      document.getElementById('totalAmountDisplay').textContent = 'TWD ' + total.toLocaleString();
+    }
+
+    /* ---------------- 問卷晶片與送出預約 ---------------- */
+
+    function renderChipGroup(containerId, options, selectedArr) {
+      var box = document.getElementById(containerId);
+      box.innerHTML = '';
+      options.forEach(function(label) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'check-chip' + (selectedArr.indexOf(label) !== -1 ? ' active' : '');
+        chip.textContent = label;
+        chip.onclick = function() {
+          var idx = selectedArr.indexOf(label);
+          if (idx === -1) selectedArr.push(label);
+          else selectedArr.splice(idx, 1);
+          renderChipGroup(containerId, options, selectedArr);
+        };
+        box.appendChild(chip);
+      });
+    }
+
+    async function submitBooking() {
+      if (!state.userId) {
+        showModal('請從官方 LINE 開啟', '目前無法取得您的 LINE 帳號識別，請回到鄭老師官方 LINE 點選「立即預約」開啟本頁面。');
+        return;
+      }
+      var plan = getSelectedPlan();
+      var loc = getSelectedLocation();
+      if (!plan || !loc) return;
+      if (!state.selectedDate || !state.selectedTime) {
+        showModal('尚未選擇時段', '請於「步驟 3」選擇您方便前來的日期與時間。');
+        return;
+      }
+
+      var name = document.getElementById('guestName').value.trim();
+      var phone = document.getElementById('guestPhone').value.trim();
+      var homeAddress = document.getElementById('homeAddressInput').value.trim();
+      if (!name || !phone) {
+        showModal('資料尚未填寫完整', '請輸入您的真實姓名與聯絡手機。');
+        return;
+      }
+      if (loc.isHomeVisit && !homeAddress) {
+        showModal('請填寫到府地址', '您選擇了居家到府服務，請填寫完整到府地址與樓層。');
+        return;
+      }
+
+      var prof = state.initData.userProfile || {};
+      var isReturningFlow = Boolean(prof.isReturning && !prof.needManualReview);
+
+      var birthday = '';
+      var source = '';
+      var focusAreas = '';
+      var safetyNote = '正常';
+      var questionnaireSummary = '';
+
+      if (!isReturningFlow) {
+        birthday = document.getElementById('guestBirthday').value.trim();
+        source = document.getElementById('guestSource').value.trim();
+        if (!birthday || !source) {
+          showModal('初訪資料尚未完成', '請填寫出生年月日與認識來源，方便鄭老師為您建立專屬體感檔案。');
+          return;
+        }
+        if (!document.getElementById('safetyCheckNew1').checked || !document.getElementById('safetyCheckNew2').checked) {
+          showModal('請先完成體況安全確認', '請確認並勾選兩項體況安全確認框，以保障您的調理安全。');
+          return;
+        }
+        var stiffnessNote = document.getElementById('stiffnessNote').value.trim();
+        var specialSafety = document.getElementById('specialSafetyNote').value.trim();
+        focusAreas = state.focusTagsNew.join('、') || '日常全身保養';
+        if (stiffnessNote) focusAreas += '（補充：' + stiffnessNote + '）';
+        if (specialSafety) safetyNote = '⚠️ 特殊提醒：' + specialSafety;
+
+        questionnaireSummary = [
+          '日常姿勢：' + (state.postureTags.join('、') || '未勾選'),
+          '想放鬆部位：' + focusAreas,
+          '體況安全：' + safetyNote
+        ].join(' | ');
+      } else {
+        if (!document.getElementById('safetyCheckOld').checked) {
+          showModal('請確認今日體況', '請勾選今日身體狀態安全確認。');
+          return;
+        }
+        focusAreas = state.focusTagsOld.join('、') || '同上次／日常保養';
+      }
+
+      if (!document.getElementById('agreeCompliance').checked || !document.getElementById('agreeCancelRule').checked) {
+        showModal('請勾選安心承諾與規範', '請勾選「步驟 5」的兩項確認框後再送出預約。');
+        return;
+      }
+
+      var btn = document.getElementById('submitBookingBtn');
+      btn.disabled = true;
+      btn.textContent = '預約鎖定中...';
+
+      try {
+        var res = await postToGas({
+          action: 'submit_booking',
+          userId: state.userId,
+          lineDisplayName: state.displayName,
+          name: name,
+          phone: phone,
+          birthday: birthday,
+          source: source,
+          planId: plan.id,
+          locationId: loc.id,
+          homeAddress: homeAddress,
+          date: state.selectedDate,
+          startTime: state.selectedTime,
+          focusAreas: focusAreas,
+          safetyNote: safetyNote,
+          questionnaireSummary: questionnaireSummary,
+          complianceAgreed: true
+        });
+
+        if (!res.ok) {
+          showModal('預約未成功', res.error || '請稍後再試');
+          btn.disabled = false;
+          btn.textContent = '確認送出預約';
+          return;
+        }
+
+        // 切換至完成結果頁
+        document.getElementById('guestView').classList.add('hidden');
+        document.getElementById('stickyFooter').classList.add('hidden');
+        var resultView = document.getElementById('resultView');
+        resultView.classList.remove('hidden');
+
+        if (res.depositMode) {
+          document.getElementById('resultTitle').textContent = '⏳ 時段已為您暫時保留';
+          document.getElementById('resultMessage').textContent = '系統已將「待付押金匯款資訊」傳送至您的官方 LINE 聊天室。請於期限內完成匯款並於聊天室回覆「帳號後五碼」，核對後立即為您確認預約與發送詳細位置！';
+        } else if (res.isReturning) {
+          document.getElementById('resultTitle').textContent = '✅ 預約已立即確認！';
+          document.getElementById('resultMessage').textContent = '預約編號 ' + res.bookingId + ' 已成功鎖定，同時已傳送 Flex 預約確認卡至您的官方 LINE！';
+          var addrBox = document.getElementById('resultAddressBox');
+          addrBox.innerHTML = '<strong>📍 詳細位置與指引：</strong><br>' + escapeHtml(res.confirmedAddress || '') + (res.locationNote && res.locationNote !== '無' ? ('<br><br>📌 ' + escapeHtml(res.locationNote)) : '');
+          addrBox.classList.remove('hidden');
+        } else {
+          document.getElementById('resultTitle').textContent = '📩 已收到您的初訪預約申請';
+          document.getElementById('resultMessage').textContent = '已為您暫鎖時段（編號 ' + res.bookingId + '）。鄭老師確認您的體感問卷後，將立即透過官方 LINE 傳送預約確認卡與詳細地點指引給您！';
+        }
+      } catch (err) {
+        showModal('連線錯誤', err.message || '網路請求失敗，請稍後再試');
+        btn.disabled = false;
+        btn.textContent = '確認送出預約';
+      }
+    }
+
+    /* ---------------- 鄭老師手機隱藏管理後台 ---------------- */
+
+    async function toggleAdminMode() {
+      state.isAdminView = !state.isAdminView;
+      var btn = document.getElementById('adminToggleBtn');
+      if (state.isAdminView) {
+        btn.textContent = '⬅️ 返回客人預約前台';
+        document.getElementById('guestView').classList.add('hidden');
+        document.getElementById('resultView').classList.add('hidden');
+        document.getElementById('stickyFooter').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        await loadAdminData();
+      } else {
+        btn.textContent = '🔧 切換鄭老師管理後台';
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('guestView').classList.remove('hidden');
+        document.getElementById('stickyFooter').classList.remove('hidden');
+      }
+    }
+
+    async function loadAdminData() {
+      showLoading('正在載入待審核預約與專戶資料...');
+      try {
+        var url = GAS_API_URL + '?action=admin_data&userId=' + encodeURIComponent(state.userId);
+        var resp = await fetch(url);
+        var data = await resp.json();
+        if (!data.ok) throw new Error(data.error || '讀取後台失敗');
+        state.adminData = data;
+        renderAdminDashboard();
+      } catch (err) {
+        showModal('後台載入失敗', err.message || err);
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderAdminDashboard() {
+      var d = state.adminData;
+      document.getElementById('statPending').textContent = d.stats.pendingCount;
+      document.getElementById('statUpcoming').textContent = d.stats.upcomingCount;
+      document.getElementById('statPush').textContent = d.stats.pushCountThisMonth + '/200';
+
+      // 1. 待審核清單
+      var pendBox = document.getElementById('adminTabPending');
+      pendBox.innerHTML = '';
+      if (d.pendingBookings.length === 0) {
+        pendBox.innerHTML = '<div class="section-card" style="text-align:center;color:var(--text-sub);">目前沒有待審核或待對帳的新預約 👍</div>';
+      } else {
+        d.pendingBookings.forEach(function(b) {
+          var hasSafetyWarn = (b.vaultRecord && b.vaultRecord.indexOf('⚠️') !== -1) || (b.focusAreas && b.focusAreas.indexOf('⚠️') !== -1);
+          var card = document.createElement('div');
+          card.className = 'admin-item-card';
+          card.innerHTML =
+            '<div class="admin-item-head">' +
+              '<span class="admin-item-name">' + escapeHtml(b.name) + '（' + escapeHtml(b.customerType) + '）</span>' +
+              '<span class="status-badge">' + escapeHtml(b.status) + '</span>' +
+            '</div>' +
+            '<div>📅 ' + escapeHtml(b.date) + ' ' + escapeHtml(b.startTime) + '-' + escapeHtml(b.endTime) + '</div>' +
+            '<div>📍 ' + escapeHtml(b.locationName) + (b.homeAddress ? ('<br>🏠 到府：' + escapeHtml(b.homeAddress)) : '') + '</div>' +
+            '<div>📞 ' + escapeHtml(b.phone) + '｜💰 TWD ' + Number(b.totalAmount).toLocaleString() + '</div>' +
+            (b.lastFiveDigits ? ('<div style="color:var(--gold-light);font-weight:800;margin-top:4px;">🏦 匯款後五碼：' + escapeHtml(b.lastFiveDigits) + '</div>') : '') +
+            '<div style="margin-top:8px;color:var(--text-sub);font-size:15px;">重點部位：' + escapeHtml(b.focusAreas || '無') + '</div>' +
+            (b.vaultRecord ? ('<div class="' + (hasSafetyWarn ? 'safety-alert' : '') + '" style="margin-top:6px;font-size:15px;">初訪紀錄：' + escapeHtml(b.vaultRecord) + '</div>') : '') +
+            '<div class="admin-btn-row">' +
+              '<button type="button" class="btn-approve" onclick="adminAction(\'admin_approve\', \'' + b.bookingId + '\')">✅ 通過並發地址</button>' +
+              '<button type="button" class="btn-reject" onclick="adminAction(\'admin_reject\', \'' + b.bookingId + '\')">❌ 婉拒釋出</button>' +
+            '</div>';
+          pendBox.appendChild(card);
+        });
+      }
+
+      // 2. 近期預約與核銷
+      var upBox = document.getElementById('adminTabUpcoming');
+      upBox.innerHTML = '';
+      if (d.upcomingBookings.length === 0) {
+        upBox.innerHTML = '<div class="section-card" style="text-align:center;color:var(--text-sub);">近期尚無待核銷之已確認預約</div>';
+      } else {
+        d.upcomingBookings.forEach(function(b) {
+          var card = document.createElement('div');
+          card.className = 'admin-item-card';
+          card.innerHTML =
+            '<div class="admin-item-head">' +
+              '<span class="admin-item-name">' + escapeHtml(b.name) + '</span>' +
+              '<span class="status-badge">剩餘 ' + (b.remainingSessions || 0) + ' 堂</span>' +
+            '</div>' +
+            '<div>📅 ' + escapeHtml(b.date) + ' ' + escapeHtml(b.startTime) + '-' + escapeHtml(b.endTime) + '</div>' +
+            '<div>📍 ' + escapeHtml(b.locationName) + '｜' + escapeHtml(b.planName) + '</div>' +
+            '<div style="color:var(--text-sub);font-size:15px;margin-top:4px;">加強部位：' + escapeHtml(b.focusAreas || '日常保養') + '</div>' +
+            '<button type="button" class="btn-full-gold" onclick="adminComplete(\'' + b.bookingId + '\')">✨ 標記完成並核銷</button>';
+          upBox.appendChild(card);
+        });
+      }
+
+      // 3. 快捷開卡選項
+      renderCustomerSelect();
+      renderCardPackages();
+    }
+
+    function switchAdminTab(tab, btnEl) {
+      document.querySelectorAll('.admin-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      btnEl.classList.add('active');
+      document.getElementById('adminTabPending').classList.toggle('hidden', tab !== 'pending');
+      document.getElementById('adminTabUpcoming').classList.toggle('hidden', tab !== 'upcoming');
+      document.getElementById('adminTabCards').classList.toggle('hidden', tab !== 'cards');
+    }
+
+    function renderCustomerSelect() {
+      if (!state.adminData) return;
+      var kw = (document.getElementById('cardCustomerSearch').value || '').trim().toLowerCase();
+      var sel = document.getElementById('cardCustomerSelect');
+      sel.innerHTML = '';
+      state.adminData.customers.forEach(function(c) {
+        if (kw && (c.name.toLowerCase().indexOf(kw) === -1 && c.phone.indexOf(kw) === -1)) return;
+        var opt = document.createElement('option');
+        opt.value = c.userId;
+        opt.textContent = c.name + '（' + c.phone + '｜' + c.status + '｜餘 ' + c.remainingSessions + ' 堂）';
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderCardPackages() {
+      var box = document.getElementById('cardPackagesContainer');
+      box.innerHTML = '';
+      (state.adminData.cardPackages || []).forEach(function(pkg) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card' + (state.selectedCardPkgId === pkg.id ? ' selected' : '');
+        btn.innerHTML =
+          '<div class="option-top">' +
+            '<div class="option-name">' + escapeHtml(pkg.name) + '</div>' +
+            '<div class="price-box"><span class="price-current">TWD ' + Number(pkg.amount).toLocaleString() + '</span></div>' +
+          '</div>' +
+          '<span class="tag-pill">共 ' + pkg.sessions + ' 堂｜單堂均價 TWD ' + pkg.unitPrice.toLocaleString() + '</span>';
+        btn.onclick = function() {
+          state.selectedCardPkgId = pkg.id;
+          renderCardPackages();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    async function adminAction(action, bookingId) {
+      showLoading('處理中，正在同步日曆與官方 LINE...');
+      try {
+        var res = await postToGas({ action: action, userId: state.userId, bookingId: bookingId });
+        if (!res.ok) throw new Error(res.error || '操作失敗');
+        await loadAdminData();
+        showModal('操作完成', res.message || '已更新狀態');
+      } catch (err) {
+        hideLoading();
+        showModal('操作失敗', err.message || err);
+      }
+    }
+
+    async function adminComplete(bookingId) {
+      showLoading('正在核銷堂數並寫入 100% 專戶帳本...');
+      try {
+        var res = await postToGas({ action: 'admin_complete', userId: state.userId, bookingId: bookingId });
+        if (!res.ok) throw new Error(res.error || '核銷失敗');
+        await loadAdminData();
+        showModal('專戶核銷完成', res.salaryTransferPrompt);
+      } catch (err) {
+        hideLoading();
+        showModal('核銷失敗', err.message || err);
+      }
+    }
+
+    async function submitIssueCard() {
+      var targetUserId = document.getElementById('cardCustomerSelect').value;
+      if (!targetUserId) {
+        showModal('請先選擇客戶', '目前沒有符合的客戶資料。');
+        return;
+      }
+      showLoading('正在寫入專戶帳本並發送 Flex 數位保養卡...');
+      try {
+        var res = await postToGas({
+          action: 'admin_issue_card',
+          userId: state.userId,
+          targetUserId: targetUserId,
+          packageId: state.selectedCardPkgId
+        });
+        if (!res.ok) throw new Error(res.error || '開卡失敗');
+        await loadAdminData();
+        showModal('開卡成功', res.message);
+      } catch (err) {
+        hideLoading();
+        showModal('開卡失敗', err.message || err);
+      }
+    }
+
+    /* ---------------- 通用工具函式 ---------------- */
+
+    async function postToGas(payload) {
+      // 使用 text/plain 避免觸發 GAS 不支援的 CORS OPTIONS preflight
+      var resp = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await resp.json();
+    }
+
+    function toggleEndorsement() {
+      document.getElementById('endorsementBox').classList.toggle('open');
+    }
+
+    function showLoading(msg) {
+      document.getElementById('loadingText').textContent = msg || '處理中...';
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    function showModal(title, body) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    function closeLiffWindow() {
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        liff.closeWindow();
+      } else {
+        window.close();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
